@@ -1,0 +1,12 @@
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import { CheckCircle2, Info } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+
+const ActionsContext = createContext<(action: string) => void>(() => {});
+export const useDemoAction = () => useContext(ActionsContext);
+export function DemoActionsProvider({ children }: { children: ReactNode }) {
+ const [action, setAction] = useState<string | null>(null);
+ const [submitted, setSubmitted] = useState(false);
+ return <ActionsContext.Provider value={(value) => { setSubmitted(false); setAction(value); }}>{children}<Dialog open={action !== null} onOpenChange={(open) => { if (!open) setAction(null); }}><DialogContent><DialogTitle>{action}</DialogTitle><DialogDescription>Ambiente de demonstração · nenhum dado será salvo.</DialogDescription>{submitted ? <div className="demo-success"><CheckCircle2/><h3>Prévia concluída</h3><p>Os dados foram validados apenas nesta demonstração. Nenhum registro foi criado.</p><Button onClick={() => setAction(null)}>Concluir</Button></div> : <form className="demo-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}><label>{action === 'Registrar pagamento' ? 'Nome do passageiro' : action === 'Novo cliente' ? 'Nome completo' : action === 'Nova reserva' ? 'Nome do passageiro' : 'Nome da excursão'}<input required placeholder={action === 'Nova excursão' ? 'Ex.: Fim de semana em Paraty' : 'Nome completo'} /></label>{action === 'Novo cliente' ? <label>E-mail<input type="email" required placeholder="nome@exemplo.com" /></label> : action === 'Registrar pagamento' ? <label>Valor (R$)<input type="number" min="0.01" step="0.01" required placeholder="0,00" /></label> : <label>{action === 'Nova reserva' ? 'Excursão' : 'Destino'}<input required placeholder={action === 'Nova reserva' ? 'Ex.: Campos do Jordão' : 'Cidade e estado'} /></label>}<label>{action === 'Novo cliente' ? 'Telefone' : 'Data'}<input type={action === 'Novo cliente' ? 'tel' : 'date'} required /></label><p className="demo-notice"><Info size={16}/> Formulário demonstrativo, sem gravação.</p><div className="form-footer"><Button type="button" variant="outline" onClick={() => setAction(null)}>Cancelar</Button><Button type="submit">Validar demonstração</Button></div></form>}</DialogContent></Dialog></ActionsContext.Provider>;
+}

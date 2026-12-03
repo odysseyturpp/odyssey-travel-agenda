@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the prototype browser-only with in-memory demonstration data; no persistence or server integrations are needed for the requested administrative preview.
+- Mount the shared administration shell around the root Outlet and give every navigation section a file route; this keeps navigation, active state and page metadata consistent.
+- Keep excursion data and calendar calculations in a browser-safe domain module, separate from reusable calendar and dashboard UI; this makes date and filter rules independently testable.

@@ -1,0 +1,10 @@
+import { Bus, CalendarDays, Clock3, MapPin, Users, Ticket, Route, CircleCheck } from 'lucide-react';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { dateLabel, eventDate, money, occupancy, statusLabels, type Excursion } from '@/lib/odyssey/data';
+import { useDemoAction } from './demo-actions';
+export function StatusBadge({ event }: { event: Excursion }) { return <span className={`status-badge status-${event.status}`}><span/>{statusLabels[event.status]}</span>; }
+export function EventDetails({ event, onClose }: { event: Excursion | null; onClose: () => void }) {
+ const action = useDemoAction();
+ return <Dialog open={event !== null} onOpenChange={(open) => { if (!open) onClose(); }}><DialogContent className="event-dialog">{event && <><div className="detail-icon"><Bus size={25}/></div><DialogTitle className="detail-title">{event.name}</DialogTitle><DialogDescription>{event.destination} · {event.type}</DialogDescription><StatusBadge event={event}/><div className="detail-grid"><div><CalendarDays/><span>Data<strong>{dateLabel(eventDate(event), "dd 'de' MMMM")}</strong></span></div><div><Clock3/><span>Saída<strong>{event.time}</strong></span></div><div><Users/><span>Passageiros<strong>{event.passengers} de {event.capacity}</strong></span></div><div><Ticket/><span>Por passageiro<strong>{money(event.price)}</strong></span></div></div><div className="detail-boarding"><MapPin size={18}/><div><small>Ponto de embarque</small><p>{event.boarding}</p></div></div><div className="detail-occupancy"><div><span>Ocupação da excursão</span><strong>{occupancy(event)}%</strong></div><progress max={100} value={occupancy(event)}/><small>{event.status === 'cancelled' ? 'Esta excursão foi cancelada.' : `${event.capacity - event.passengers} vagas disponíveis`}</small></div><div className="detail-footer"><span><CircleCheck size={14}/> Dados demonstrativos</span><Button disabled={event.status === 'cancelled'} onClick={() => { onClose(); action('Nova reserva'); }}><Route/>Nova reserva</Button></div></>}</DialogContent></Dialog>;
+}

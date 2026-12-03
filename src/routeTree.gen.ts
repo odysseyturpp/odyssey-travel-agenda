@@ -10,33 +10,193 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalendarioRouteImport } from './routes/calendario'
+import { Route as ClientesRouteImport } from './routes/clientes'
+import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
+import { Route as EmbarquesRouteImport } from './routes/embarques'
+import { Route as ExcursoesRouteImport } from './routes/excursoes'
+import { Route as FinanceiroRouteImport } from './routes/financeiro'
+import { Route as FornecedoresRouteImport } from './routes/fornecedores'
+import { Route as PassageirosRouteImport } from './routes/passageiros'
+import { Route as RelatoriosRouteImport } from './routes/relatorios'
+import { Route as ReservasRouteImport } from './routes/reservas'
+import { Route as UsuariosRouteImport } from './routes/usuarios'
+import { Route as VeiculosRouteImport } from './routes/veiculos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarioRoute = CalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientesRoute = ClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmbarquesRoute = EmbarquesRouteImport.update({
+  id: '/embarques',
+  path: '/embarques',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExcursoesRoute = ExcursoesRouteImport.update({
+  id: '/excursoes',
+  path: '/excursoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanceiroRoute = FinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FornecedoresRoute = FornecedoresRouteImport.update({
+  id: '/fornecedores',
+  path: '/fornecedores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PassageirosRoute = PassageirosRouteImport.update({
+  id: '/passageiros',
+  path: '/passageiros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelatoriosRoute = RelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReservasRoute = ReservasRouteImport.update({
+  id: '/reservas',
+  path: '/reservas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsuariosRoute = UsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VeiculosRoute = VeiculosRouteImport.update({
+  id: '/veiculos',
+  path: '/veiculos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calendario': typeof CalendarioRoute
+  '/clientes': typeof ClientesRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/embarques': typeof EmbarquesRoute
+  '/excursoes': typeof ExcursoesRoute
+  '/financeiro': typeof FinanceiroRoute
+  '/fornecedores': typeof FornecedoresRoute
+  '/passageiros': typeof PassageirosRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/reservas': typeof ReservasRoute
+  '/usuarios': typeof UsuariosRoute
+  '/veiculos': typeof VeiculosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calendario': typeof CalendarioRoute
+  '/clientes': typeof ClientesRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/embarques': typeof EmbarquesRoute
+  '/excursoes': typeof ExcursoesRoute
+  '/financeiro': typeof FinanceiroRoute
+  '/fornecedores': typeof FornecedoresRoute
+  '/passageiros': typeof PassageirosRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/reservas': typeof ReservasRoute
+  '/usuarios': typeof UsuariosRoute
+  '/veiculos': typeof VeiculosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calendario': typeof CalendarioRoute
+  '/clientes': typeof ClientesRoute
+  '/configuracoes': typeof ConfiguracoesRoute
+  '/embarques': typeof EmbarquesRoute
+  '/excursoes': typeof ExcursoesRoute
+  '/financeiro': typeof FinanceiroRoute
+  '/fornecedores': typeof FornecedoresRoute
+  '/passageiros': typeof PassageirosRoute
+  '/relatorios': typeof RelatoriosRoute
+  '/reservas': typeof ReservasRoute
+  '/usuarios': typeof UsuariosRoute
+  '/veiculos': typeof VeiculosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/calendario'
+    | '/clientes'
+    | '/configuracoes'
+    | '/embarques'
+    | '/excursoes'
+    | '/financeiro'
+    | '/fornecedores'
+    | '/passageiros'
+    | '/relatorios'
+    | '/reservas'
+    | '/usuarios'
+    | '/veiculos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/calendario'
+    | '/clientes'
+    | '/configuracoes'
+    | '/embarques'
+    | '/excursoes'
+    | '/financeiro'
+    | '/fornecedores'
+    | '/passageiros'
+    | '/relatorios'
+    | '/reservas'
+    | '/usuarios'
+    | '/veiculos'
+  id:
+    | '__root__'
+    | '/'
+    | '/calendario'
+    | '/clientes'
+    | '/configuracoes'
+    | '/embarques'
+    | '/excursoes'
+    | '/financeiro'
+    | '/fornecedores'
+    | '/passageiros'
+    | '/relatorios'
+    | '/reservas'
+    | '/usuarios'
+    | '/veiculos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalendarioRoute: typeof CalendarioRoute
+  ClientesRoute: typeof ClientesRoute
+  ConfiguracoesRoute: typeof ConfiguracoesRoute
+  EmbarquesRoute: typeof EmbarquesRoute
+  ExcursoesRoute: typeof ExcursoesRoute
+  FinanceiroRoute: typeof FinanceiroRoute
+  FornecedoresRoute: typeof FornecedoresRoute
+  PassageirosRoute: typeof PassageirosRoute
+  RelatoriosRoute: typeof RelatoriosRoute
+  ReservasRoute: typeof ReservasRoute
+  UsuariosRoute: typeof UsuariosRoute
+  VeiculosRoute: typeof VeiculosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +208,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendario': {
+      id: '/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof CalendarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clientes': {
+      id: '/clientes'
+      path: '/clientes'
+      fullPath: '/clientes'
+      preLoaderRoute: typeof ClientesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracoes': {
+      id: '/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof ConfiguracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/embarques': {
+      id: '/embarques'
+      path: '/embarques'
+      fullPath: '/embarques'
+      preLoaderRoute: typeof EmbarquesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/excursoes': {
+      id: '/excursoes'
+      path: '/excursoes'
+      fullPath: '/excursoes'
+      preLoaderRoute: typeof ExcursoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/financeiro': {
+      id: '/financeiro'
+      path: '/financeiro'
+      fullPath: '/financeiro'
+      preLoaderRoute: typeof FinanceiroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fornecedores': {
+      id: '/fornecedores'
+      path: '/fornecedores'
+      fullPath: '/fornecedores'
+      preLoaderRoute: typeof FornecedoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/passageiros': {
+      id: '/passageiros'
+      path: '/passageiros'
+      fullPath: '/passageiros'
+      preLoaderRoute: typeof PassageirosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relatorios': {
+      id: '/relatorios'
+      path: '/relatorios'
+      fullPath: '/relatorios'
+      preLoaderRoute: typeof RelatoriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reservas': {
+      id: '/reservas'
+      path: '/reservas'
+      fullPath: '/reservas'
+      preLoaderRoute: typeof ReservasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/usuarios': {
+      id: '/usuarios'
+      path: '/usuarios'
+      fullPath: '/usuarios'
+      preLoaderRoute: typeof UsuariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/veiculos': {
+      id: '/veiculos'
+      path: '/veiculos'
+      fullPath: '/veiculos'
+      preLoaderRoute: typeof VeiculosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalendarioRoute: CalendarioRoute,
+  ClientesRoute: ClientesRoute,
+  ConfiguracoesRoute: ConfiguracoesRoute,
+  EmbarquesRoute: EmbarquesRoute,
+  ExcursoesRoute: ExcursoesRoute,
+  FinanceiroRoute: FinanceiroRoute,
+  FornecedoresRoute: FornecedoresRoute,
+  PassageirosRoute: PassageirosRoute,
+  RelatoriosRoute: RelatoriosRoute,
+  ReservasRoute: ReservasRoute,
+  UsuariosRoute: UsuariosRoute,
+  VeiculosRoute: VeiculosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

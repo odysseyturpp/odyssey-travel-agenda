@@ -16,6 +16,8 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        navigation: "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground justify-start shadow-none",
+        event: "justify-start shadow-none h-auto whitespace-normal text-left font-normal hover:brightness-95",
       },
       size: {
         default: "h-9 px-4 py-2",
